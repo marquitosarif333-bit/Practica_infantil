@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicación Infantil</title>
+
+<style>
+:root{--bg1:#0f2027;--bg2:#203a43;--bg3:#2c5364;--accent:#00e5ff;--card:#ffffff10;--text:#eaf6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2),var(--bg3));color:var(--text)}
+header{padding:40px 20px;text-align:center}
+header h1{margin:0;font-size:2.2rem}
+header p{opacity:.9}
+
+.menu{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);padding:10px 0;z-index:10}
+.menu button{background:none;border:none;color:#fff;cursor:pointer;font-size:13px}
+.menu button:hover{transform:scale(1.15);color:var(--accent)}
+
+.container{padding:10px 16px 90px;max-width:900px;margin:auto}
+.section{display:none;animation:fade .4s}
+.section.active{display:block}
+
+.card{background:var(--card);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 12px 30px rgba(0,0,0,.35);border:1px solid #ffffff18}
+
+.img-sm{width:60%;max-width:320px;border-radius:12px;margin:10px auto;display:block;transition:.3s}
+.img-sm:hover{transform:scale(1.08)}
+
+.accordion-header{padding:12px;cursor:pointer;background:#ffffff10}
+.accordion-content{max-height:0;overflow:hidden;transition:.3s}
+.accordion-item.active .accordion-content{max-height:200px;padding:10px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:10px;background:#ffffff12;cursor:pointer}
+.tab.active{background:var(--accent);color:#000}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+iframe{width:100%;height:250px;border:none;border-radius:12px}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+footer{text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+<header>
+<h1>🧠 Comunicación en Niños (8–10 años) Elaborado por Arif</h1>
+<p>Habilidades para aprender, convivir y expresarse en la escuela</p>
+</header>
+
+<div class="container">
+
+<section id="inicio" class="section active">
+<div class="card">
+<h3>¿Qué es la comunicación?</h3>
+<p>Es la capacidad de expresar ideas, emociones y comprender a los demás. En el entorno escolar es clave para el aprendizaje y la convivencia.</p>
+<p>Los niños entre 8 y 10 años desarrollan habilidades como hablar con claridad, escuchar activamente y trabajar en equipo.</p>
+<img class="img-sm" src="https://images.unsplash.com/photo-1588072432836-e10032774350"/>
+</div>
+</section>
+
+<section id="importancia" class="section">
+<div class="card">
+<h3>⭐ Importancia</h3>
+<div class="accordion-item">
+<div class="accordion-header">📚 Aprendizaje</div>
+<div class="accordion-content">Permite comprender mejor las clases, seguir instrucciones y resolver dudas.</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">👥 Convivencia</div>
+<div class="accordion-content">Ayuda a crear amistades y resolver conflictos de forma respetuosa.</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header">💬 Emociones</div>
+<div class="accordion-content">Los niños expresan sentimientos y desarrollan empatía.</div>
+</div>
+<p>Una buena comunicación también mejora la autoestima y la seguridad al hablar.</p>
+<img class="img-sm" src="https://images.unsplash.com/photo-1604881991720-f91add269bed"/>
+</div>
+</section>
+
+<section id="tipos" class="section">
+<div class="card">
+<h3>Tipos de comunicación</h3>
+<div class="tabs">
+<div class="tab active" data-tab="t1">Verbal</div>
+<div class="tab" data-tab="t2">No verbal</div>
+<div class="tab" data-tab="t3">Escrita</div>
+</div>
+<div id="t1" class="tab-content active">Hablar, dialogar y participar en clase.</div>
+<div id="t2" class="tab-content">Gestos, posturas y expresiones.</div>
+<div id="t3" class="tab-content">Escribir tareas, cuentos y trabajos.</div>
+<p>Cada tipo es importante y se complementan entre sí.</p>
+<img class="img-sm" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b"/>
+</div>
+</section>
+
+<section id="estrategias" class="section">
+<div class="card">
+<h3>🚀 Estrategias para mejorar (Interactivo)</h3>
+<ul>
+<li>Escuchar sin interrumpir</li>
+<li>Hablar con respeto</li>
+<li>Participar en clase</li>
+<li>Leer y escribir constantemente</li>
+<li>Expresar emociones correctamente</li>
+</ul>
+<p>Estas estrategias ayudan a mejorar el rendimiento escolar y la convivencia.</p>
+<img class="img-sm" src="https://images.unsplash.com/photo-1584697964154-3b2f9c7b3c63"/>
+</div>
+
+<div class="card">
+<h3>🎯 Mini Actividad Interactiva</h3>
+<p>Selecciona la mejor forma de comunicarte:</p>
+
+<button onclick="check(this, true)">Levantar la mano y esperar turno</button>
+<button onclick="check(this, false)">Interrumpir a los demás</button>
+<button onclick="check(this, false)">No participar nunca</button>
+
+<p id="resultado"></p>
+
+<div style="margin-top:15px;">
+<p><b>Progreso:</b></p>
+<div style="background:#fff2;height:10px;border-radius:10px;overflow:hidden">
+<div id="barra" style="height:100%;width:0;background:#00e5ff"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="conclusion" class="section">
+<div class="card">
+<h3>📌 Conclusión</h3>
+<p>La comunicación es fundamental para el desarrollo de los niños, ya que les permite aprender, convivir y expresar sus ideas y emociones de manera adecuada.</p>
+<p>Fomentar una buena comunicación desde pequeños mejora su desempeño escolar y sus relaciones sociales.</p>
+
+<h3>📍 Ubicación sugerida</h3>
+<p>Este tema puede aplicarse en escuelas o centros educativos:</p>
+<iframe src="https://www.google.com/maps?q=escuela+primaria+Cuernavaca&output=embed"></iframe>
+</div>
+</section>
+
+</div>
+
+<div class="menu">
+<button onclick="go('inicio')">Inicio</button>
+<button onclick="go('importancia')">Importancia</button>
+<button onclick="go('tipos')">Tipos</button>
+<button onclick="go('estrategias')">Estrategias</button>
+<button onclick="go('conclusion')">Final</button>
+</div>
+
+<footer>Proyecto escolar • Comunicación infantil</footer>
+
+<script>
+const sections=document.querySelectorAll('.section');
+function go(id){sections.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+document.querySelectorAll('.accordion-header').forEach(h=>{h.onclick=()=>h.parentElement.classList.toggle('active')});
+
+document.querySelectorAll('.tab').forEach(t=>{t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active')}});
+let progresoJuego = 0;
+function check(btn, correcto){
+ const res = document.getElementById('resultado');
+ if(correcto){
+   res.innerHTML = '✅ ¡Muy bien! Esa es la forma correcta.';
+   btn.style.background = '#00e5ff';
+   progresoJuego += 30;
+ } else {
+   res.innerHTML = '❌ Intenta otra opción.';
+   btn.style.background = '#ff4d4d';
+ }
+ document.getElementById('barra').style.width = progresoJuego + '%';
+}
+</script>
+
+</body>
+</html>
